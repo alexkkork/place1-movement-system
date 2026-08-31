@@ -1,0 +1,95 @@
+{
+  "name": "Place1MovementSystem",
+  "tree": {
+    "$className": "Model",
+    "$attributes": {
+      "MovementPackageId": "Place1MovementSystem",
+      "MovementPackageVersion": 2,
+      "Ready": false
+    },
+    "ServerInstaller": {
+      "$path": "src/ServerInstaller.server.lua",
+      "$properties": {
+        "RunContext": "Server"
+      }
+    },
+    "ClientBootstrap": {
+      "$path": "src/ClientBootstrap.server.lua",
+      "$properties": {
+        "RunContext": "Client"
+      }
+    },
+    "AssetFactory": {
+      "$path": "src/AssetFactory.lua"
+    },
+    "ClientControllers": {
+      "$className": "Folder",
+      "FirstPersonMovementController": {
+        "$path": "src/controllers/FirstPersonMovementController.client.lua",
+        "$properties": {
+          "Enabled": false
+        }
+      },
+      "SlideMovementController": {
+        "$path": "src/controllers/SlideMovementController.client.lua",
+        "$properties": {
+          "Enabled": false
+        }
+      },
+      "ParkourTraversalController": {
+        "$path": "src/controllers/ParkourTraversalController.client.lua",
+        "$properties": {
+          "Enabled": false
+        }
+      },
+      "FirstPersonBodyVisibility": {
+        "$path": "src/controllers/FirstPersonBodyVisibility.client.lua",
+        "$properties": {
+          "Enabled": false
+        }
+      },
+      "FirstPersonUpperBodyLook": {
+        "$path": "src/controllers/FirstPersonUpperBodyLook.client.lua",
+        "$properties": {
+          "Enabled": false
+        }
+      },
+      "ProceduralMovementController": {
+        "$path": "src/controllers/ProceduralMovementController.client.lua",
+        "$properties": {
+          "Enabled": false
+        }
+      }
+    },
+    "ReplaceExisting": {
+      "$className": "BoolValue",
+      "$properties": {
+        "Value": false
+      }
+    },
+    "PackageVersion": {
+      "$className": "StringValue",
+      "$properties": {
+        "Value": "2.0.0"
+      }
+    },
+    "RecommendedRig": {
+      "$className": "StringValue",
+      "$properties": {
+        "Value": "R6 + R15"
+      }
+    },
+    "Controls": {
+      "$className": "StringValue",
+      "$properties": {
+        "Value": "Shift sprint | C slide | Space jump, bunny hop, slide jump, mantle, and wall hop"
+      }
+    },
+    "README": {
+      "$className": "StringValue",
+      "$properties": {
+        "Value": "DROP THIS MODEL INTO WORKSPACE OR REPLICATEDSTORAGE, THEN PLAY. R6 and R15 are supported. The package installs its assets and tested client controllers automatically. It safely leaves unowned same-name scripts/assets alone; set ReplaceExisting=true only when you intentionally want to replace them. Studio includes separate R6/R15 slide sequences. Published games can use the procedural R6 fallback; for uploaded tracks set SlideRuntime for R15 and SlideRuntimeR6 for R6."
+      }
+    }
+  }
+}

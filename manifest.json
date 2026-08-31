@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "packageId": "Place1MovementSystem",
+  "name": "Place1 Movement System",
+  "version": "2.0.0",
+  "packageVersion": 2,
+  "license": "MIT",
+  "rigs": ["R6", "R15"],
+  "release": "https://github.com/alexkkork/place1-movement-system/releases/tag/v2.0.0",
+  "artifact": {
+    "file": "Place1MovementSystem.rbxm",
+    "url": "https://github.com/alexkkork/place1-movement-system/releases/download/v2.0.0/Place1MovementSystem.rbxm",
+    "size": 32937,
+    "sha256": "4b6117bb2b75641b649036db12f4bd341f6e0514d66397c1fbb92637c395cf1a"
+  }
+}

@@ -1,0 +1,7 @@
+*.rbxm binary
+*.rbxl binary
+*.rbxlx binary
+*.lua text eol=lf linguist-language=Lua
+*.md text eol=lf
+*.json text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,35 @@
+name: Release integrity
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Verify model checksum and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check releases/Place1MovementSystem.rbxm.sha256
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          artifact = Path("Place1MovementSystem.rbxm")
+          manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
+          digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
+
+          assert manifest["artifact"]["file"] == artifact.name
+          assert manifest["artifact"]["size"] == artifact.stat().st_size
+          assert manifest["artifact"]["sha256"] == digest
+          print(f"Verified {artifact.name}: {digest}")
+          PY
